@@ -69,6 +69,7 @@ import {
   type LearningStoreState,
   type LearningWorkflow,
 } from "@/lib/learning";
+import { currentAccount, signOutAccount } from "@/lib/account-auth";
 
 type AppView = "jobs" | "review" | "scorecards" | "mirrorcxt" | "settings";
 
@@ -210,7 +211,6 @@ const TRANSCRIPTION_MODEL_STORAGE = "compassai.transcriptionModel";
 const QA_MODEL_STORAGE = "compassai.qaModel";
 const THEME_STORAGE = "compassai.theme";
 const ANALYSIS_MODE_STORAGE = "compassai.analysisMode";
-const TRIAL_STORAGE = "compassai.trial";
 const TRANSCRIPTION_MODELS = ["whisper-1", "gpt-4o-mini-transcribe", "gpt-4o-transcribe"];
 const QA_MODEL_OPTIONS = [
   { id: "gpt-5-nano", level: "Economy", detail: "Lowest-cost structured QA option", reasoning: "medium" },
@@ -1351,7 +1351,8 @@ function TrialGate() {
         <span className="marketing-eyebrow"><Clock3 size={16} /> CompassAi free trial</span>
         <h1>Your trial has ended.</h1>
         <p>Start a new 12-hour workspace trial to keep turning customer conversations into clear coaching actions.</p>
-        <a className="primary marketing-button" href="/">Start a new free trial <ArrowRightLeft size={17} /></a>
+        <div className="trial-gate-actions"><a className="primary marketing-button" href="/">Create a new account <ArrowRightLeft size={17} /></a><a className="auth-secondary-button" href="/login">Sign in</a></div>
+        <small className="auth-local-note">Accounts are browser-local in this version.</small>
       </div>
     </main>
   );
@@ -1396,6 +1397,7 @@ export function CompassAiShell({ userEmail }: { userEmail: string }) {
   const [learningEditDraft, setLearningEditDraft] = useState<LearningCorrectionDraft | null>(null);
   const [trialActive, setTrialActive] = useState(false);
   const [trialExpiresAt, setTrialExpiresAt] = useState("");
+  const [accountEmail, setAccountEmail] = useState("");
   const scorecardEditorRef = useRef<HTMLDivElement | null>(null);
   const scorecardNameInputRef = useRef<HTMLInputElement | null>(null);
   const reviewHeadingRef = useRef<HTMLHeadingElement | null>(null);
@@ -1489,12 +1491,14 @@ export function CompassAiShell({ userEmail }: { userEmail: string }) {
     // available to stored reports but is no longer exposed as a product surface.
     setAnalysisMode("missed_opportunities");
     try {
-      const trial = JSON.parse(window.localStorage.getItem(TRIAL_STORAGE) || "null") as { expiresAt?: string } | null;
-      const expiresAt = trial?.expiresAt || "";
-      const active = Boolean(expiresAt && new Date(expiresAt).getTime() > Date.now());
+      const account = currentAccount();
+      const expiresAt = account?.trialExpiresAt || "";
+      const active = Boolean(account && expiresAt && new Date(expiresAt).getTime() > Date.now());
+      setAccountEmail(account?.email || "");
       setTrialActive(active);
       setTrialExpiresAt(expiresAt);
     } catch {
+      setAccountEmail("");
       setTrialActive(false);
       setTrialExpiresAt("");
     }
@@ -2331,6 +2335,11 @@ export function CompassAiShell({ userEmail }: { userEmail: string }) {
     setCloudStatus("No OpenAI key saved");
   }
 
+  function signOut() {
+    signOutAccount();
+    window.location.assign("/login");
+  }
+
   function saveModelSettings() {
     const savedTranscriptionModel = validTranscriptionModel(transcriptionModel);
     const savedQaModel = validQaModel(qaModel);
@@ -2427,7 +2436,7 @@ export function CompassAiShell({ userEmail }: { userEmail: string }) {
           <div>
             <h1>CompassAi</h1>
             <span className="version-label">Version {APP_VERSION}</span>
-            <p>{userEmail}</p>
+            <p>{accountEmail || userEmail}</p>
           </div>
           <button className="icon-button sidebar-close" aria-label="Close navigation" onClick={() => setSidebarOpen(false)}><X size={18} /></button>
         </div>
@@ -2450,6 +2459,7 @@ export function CompassAiShell({ userEmail }: { userEmail: string }) {
           <div className="side-card-title"><Clock3 size={16} /><span>Free trial</span></div>
           <strong>Active for 12 hours</strong>
           <p>{trialExpiresAt ? `Ends ${new Date(trialExpiresAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}` : "Your workspace is ready."}</p>
+          <button onClick={signOut}>Sign out</button>
         </section>
         <section className="side-card hours-saved-card" title="One hour is credited for each hour of completed call audio processed by CompassAi.">
           <div className="side-card-title"><Clock3 size={16} /><span>Time saved</span></div>

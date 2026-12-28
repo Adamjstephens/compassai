@@ -1,6 +1,6 @@
-import { redirect } from "next/navigation";
+import { LoginPage as LoginScreen } from "@/components/login-page";
 
 export default function LoginPage() {
-  redirect("/app");
+  return <LoginScreen />;
 }
 

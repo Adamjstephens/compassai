@@ -28,6 +28,8 @@ CompassAi is a browser-based conversation intelligence SaaS for growing sales te
 
 Visitors start the product from the landing page by entering an email address, phone number, company name, and field of business. The browser creates a 12-hour trial workspace and routes the visitor into the app. No credit card is required.
 
+Visitors can return through `/login` with the email and password created during signup. The current implementation is intentionally browser-local: accounts are not yet synchronized across browsers or devices. Connect a hosted auth provider and database before treating this as production identity management.
+
 ## Local Development
 
 Web:

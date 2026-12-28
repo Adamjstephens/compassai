@@ -2,48 +2,27 @@
 
 import { ArrowRight, BarChart3, Check, Clock3, FileAudio, ShieldCheck, Sparkles } from "lucide-react";
 import { FormEvent, useEffect, useState } from "react";
-
-export const TRIAL_STORAGE = "compassai.trial";
-const TRIAL_LENGTH_MS = 12 * 60 * 60 * 1000;
-
-type TrialLead = {
-  email: string;
-  phone: string;
-  company: string;
-  business: string;
-  startedAt: string;
-  expiresAt: string;
-};
-
-function readTrial(): TrialLead | null {
-  try {
-    const raw = window.localStorage.getItem(TRIAL_STORAGE);
-    if (!raw) return null;
-    const trial = JSON.parse(raw) as TrialLead;
-    return new Date(trial.expiresAt).getTime() > Date.now() ? trial : null;
-  } catch {
-    return null;
-  }
-}
+import { currentAccount, registerAccount, type CompassAccount } from "@/lib/account-auth";
 
 export function LandingPage() {
-  const [trial, setTrial] = useState<TrialLead | null>(null);
-  const [form, setForm] = useState({ email: "", phone: "", company: "", business: "" });
+  const [account, setAccount] = useState<CompassAccount | null>(null);
+  const [form, setForm] = useState({ email: "", phone: "", company: "", business: "", password: "" });
+  const [formError, setFormError] = useState("");
 
   useEffect(() => {
-    setTrial(readTrial());
+    setAccount(currentAccount());
   }, []);
 
   function startTrial(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const now = new Date();
-    const next: TrialLead = {
-      ...form,
-      startedAt: now.toISOString(),
-      expiresAt: new Date(now.getTime() + TRIAL_LENGTH_MS).toISOString(),
-    };
-    window.localStorage.setItem(TRIAL_STORAGE, JSON.stringify(next));
-    window.location.assign("/app");
+    setFormError("");
+    if (form.password.length < 8) {
+      setFormError("Use a password with at least 8 characters.");
+      return;
+    }
+    registerAccount(form)
+      .then(() => window.location.assign("/app"))
+      .catch((error: unknown) => setFormError(error instanceof Error ? error.message : "Could not create your account."));
   }
 
   return (
@@ -55,6 +34,7 @@ export function LandingPage() {
         </a>
         <div className="marketing-nav-actions">
           <a href="#how-it-works">How it works</a>
+          <a href="/login">Sign in</a>
           <a href="#trial" className="nav-cta">Start free trial <ArrowRight size={16} /></a>
         </div>
       </header>
@@ -97,14 +77,16 @@ export function LandingPage() {
             <label>Phone number<input required type="tel" value={form.phone} onChange={(event) => setForm({ ...form, phone: event.target.value })} placeholder="(555) 123-4567" /></label>
             <label>Company name<input required value={form.company} onChange={(event) => setForm({ ...form, company: event.target.value })} placeholder="Acme Home Services" /></label>
             <label>Field of business<input required value={form.business} onChange={(event) => setForm({ ...form, business: event.target.value })} placeholder="Home improvement, insurance, SaaS..." /></label>
+            <label>Password<input required minLength={8} type="password" value={form.password} onChange={(event) => setForm({ ...form, password: event.target.value })} placeholder="At least 8 characters" autoComplete="new-password" /></label>
+            {formError && <div className="trial-form-error" role="alert">{formError}</div>}
             <button className="primary marketing-button" type="submit">Create my free workspace <ArrowRight size={17} /></button>
-            <small className="form-fine-print">By starting, you agree to use CompassAi responsibly. Your trial details stay in this browser for the trial experience.</small>
+            <small className="form-fine-print">By starting, you agree to use CompassAi responsibly. This version keeps account and trial data in this browser.</small>
           </form>
         </section>
 
         <section className="marketing-bottom-cta"><h2>Make every conversation count.</h2><a className="primary marketing-button" href="#trial">Start free <ArrowRight size={17} /></a></section>
       </main>
-      {trial && <a className="existing-trial" href="/app">Your trial is active · Continue to CompassAi <ArrowRight size={15} /></a>}
+      {account && <a className="existing-trial" href="/app">Signed in as {account.email} · Continue <ArrowRight size={15} /></a>}
     </div>
   );
 }

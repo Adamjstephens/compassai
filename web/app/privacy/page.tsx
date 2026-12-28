@@ -18,14 +18,14 @@ export default function PrivacyPolicyPage() {
 
         <div className="legal-callout">
           <strong>Plain-language summary</strong>
-          <p>CompassAi stores its working data primarily in your browser. Recordings and transcript content are sent through CompassAi&apos;s secure web relay to OpenAI using the API key you provide. The web shell does not require an account sign-in.</p>
+          <p>CompassAi stores its working data primarily in your browser. Account profiles, passwords, trial details, jobs, and reports remain in the browser profile where they were created. Recordings and transcript content are sent through CompassAi&apos;s secure web relay to OpenAI using the API key you provide.</p>
         </div>
 
         <section><h2>1. Scope and operator</h2><p>This Privacy Policy applies to the CompassAi web application and its related pages. CompassAi is designed and operated by Adam Stephens. Questions or privacy requests may be sent to <a href="mailto:astephens@convertros.com">astephens@convertros.com</a>.</p></section>
 
         <section><h2>2. Information CompassAi processes</h2>
           <ul>
-            <li><strong>Workspace information:</strong> locally stored jobs, transcripts, analysis results, reports, and preferences.</li>
+            <li><strong>Account and workspace information:</strong> locally stored account profile, password hash, trial details, jobs, transcripts, analysis results, reports, and preferences.</li>
             <li><strong>Call content:</strong> audio or video recordings you select, generated transcripts, timestamps, detected client, agent and customer details, QA evidence, scores, reviewer notes, overrides, and report content.</li>
             <li><strong>Business context:</strong> MirrorCXT exports, lead details, phone numbers, dispositions, and Clover links you import.</li>
             <li><strong>Preferences and credentials:</strong> your selected models, display theme, locally saved OpenAI API key, and other workspace preferences.</li>
@@ -47,7 +47,7 @@ export default function PrivacyPolicyPage() {
           <p>Review the <a href="https://openai.com/policies/privacy-policy/" target="_blank" rel="noreferrer">OpenAI Privacy Policy</a>, <a href="https://platform.openai.com/docs/models/default-usage-policies-by-endpoint" target="_blank" rel="noreferrer">OpenAI API data controls</a>, <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noreferrer">Microsoft Privacy Statement</a>, and <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noreferrer">Vercel Privacy Policy</a> for provider-specific details.</p>
         </section>
 
-        <section><h2>6. Retention and deletion</h2><p>Browser-stored CompassAi data remains until it is cleared by the user or browser. Use Settings to clear the API key and local jobs, or clear the site&apos;s browser data to remove all locally saved CompassAi information. Downloaded reports are controlled by whoever downloaded them. Microsoft, Vercel, and OpenAI may retain provider-side information under their own policies and account settings. Requests concerning CompassAi-controlled information may be sent to the contact address above.</p></section>
+        <section><h2>6. Retention and deletion</h2><p>Browser-stored CompassAi data remains until it is cleared by the user or browser. Use Settings to clear the API key and local jobs, sign out to end the current session, or clear the site&apos;s browser data to remove all locally saved CompassAi information. Downloaded reports are controlled by whoever downloaded them. Vercel and OpenAI may retain provider-side information under their own policies and account settings. Requests concerning CompassAi-controlled information may be sent to the contact address above.</p></section>
 
         <section><h2>7. Security</h2><p>CompassAi uses HTTPS transport, same-origin relay endpoints, and browser-local storage to reduce unnecessary server-side persistence. No system is completely secure. Users must protect their browser profile, device, OpenAI API key, exported reports, and downloaded files, and must promptly report suspected unauthorized access.</p></section>
 
