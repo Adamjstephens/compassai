@@ -15,7 +15,6 @@ import {
   FileOutput,
   Flag,
   Gauge,
-  Library,
   Menu,
   Moon,
   RefreshCw,
@@ -211,6 +210,7 @@ const TRANSCRIPTION_MODEL_STORAGE = "compassai.transcriptionModel";
 const QA_MODEL_STORAGE = "compassai.qaModel";
 const THEME_STORAGE = "compassai.theme";
 const ANALYSIS_MODE_STORAGE = "compassai.analysisMode";
+const TRIAL_STORAGE = "compassai.trial";
 const TRANSCRIPTION_MODELS = ["whisper-1", "gpt-4o-mini-transcribe", "gpt-4o-transcribe"];
 const QA_MODEL_OPTIONS = [
   { id: "gpt-5-nano", level: "Economy", detail: "Lowest-cost structured QA option", reasoning: "medium" },
@@ -1344,6 +1344,19 @@ export function makeMissedOpportunityReport(results: JobResult[], mirrorLeads: M
   return `<!doctype html><html><head><meta charset="utf-8"><title>CompassAi Missed Opportunities Report</title><style>body{font-family:Inter,Arial,sans-serif;margin:0;color:#17202a;background:#f4f7fb;line-height:1.5}.page{padding:28px;max-width:1500px;margin:auto}.hero{background:#0b1118;color:#e6edf5;padding:24px 28px;border-radius:8px;margin-bottom:18px}.hero h1{margin:0 0 6px;font-size:28px}.hero p{margin:0;color:#a8b3c2}.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.card{background:#fff;border:1px solid #d8dee6;border-radius:8px;padding:14px}.card span,.call-header span,.finding-head span,.evidence-grid span{color:#64748b;display:block;font-size:12px;font-weight:800;text-transform:uppercase}.card strong{display:block;font-size:22px;margin-top:4px}.table-wrap{overflow-x:auto;max-width:100%;border:1px solid #d8dee6;border-radius:8px;background:#fff}table{border-collapse:collapse;min-width:620px;width:100%;table-layout:auto}th,td{border-bottom:1px solid #d8dee6;padding:10px;text-align:left;vertical-align:top;white-space:nowrap;word-break:normal;overflow-wrap:normal}.agent-section{background:#fff;border:1px solid #b9c5d3;border-radius:8px;margin:20px 0;padding:0 16px 16px}.agent-section>summary{cursor:pointer;padding:16px 0;display:flex;align-items:center;gap:12px}.agent-section>summary em{margin-left:auto;color:#64748b;font-style:normal}.call-report{border-top:3px solid #0f766e;padding:18px 0 6px;margin:10px 0 22px}.call-header h3{margin:4px 0 12px;font-size:18px;overflow-wrap:break-word;word-break:normal}.call-meta{display:flex;flex-wrap:wrap;gap:10px 16px;color:#475569;margin-bottom:14px}.finding,.handled{border:1px solid #cbd5e1;border-left:5px solid #d97706;border-radius:7px;padding:14px;margin:12px 0;background:#fff}.finding.high{border-left-color:#dc2626}.finding.low{border-left-color:#2563eb}.handled{border-left-color:#059669;background:#f0fdf4}.finding-head{display:flex;justify-content:space-between;gap:16px}.finding-head h4{margin:3px 0}.finding-head>strong{white-space:nowrap}.finding p,.handled p,.evidence-grid blockquote{white-space:normal;overflow-wrap:break-word;word-break:normal}.evidence-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.evidence-grid>div,.coaching,.reviewer-note{background:#f8fafc;border:1px solid #e2e8f0;border-radius:7px;padding:11px}.evidence-grid blockquote{margin:6px 0 0}.coaching,.reviewer-note{margin-top:10px}.coaching p,.reviewer-note p{margin:4px 0 10px}.no-findings,.no-handled{display:grid;gap:3px;border:1px solid #86efac;background:#f0fdf4;color:#166534;border-radius:7px;padding:12px}.no-handled{border-color:#cbd5e1;background:#f8fafc;color:#475569}.transcript{white-space:pre-wrap;background:#05080d;color:#e5e7eb;border:1px solid #111827;border-radius:8px;padding:14px;overflow:auto;max-height:700px;overflow-wrap:break-word;word-break:normal}.search-row{display:grid;grid-template-columns:minmax(220px,380px) auto auto auto;gap:8px;align-items:center;margin:10px 0}.search-row input,.search-row button{border:1px solid #d8dee6;border-radius:7px;padding:8px 10px}a{color:#0f766e;font-weight:800}mark{background:#fde68a;color:#111827}mark.active{background:#fb923c}@media(max-width:720px){.page{padding:12px}.evidence-grid{grid-template-columns:1fr}.agent-section>summary,.finding-head{align-items:flex-start;flex-wrap:wrap}.agent-section>summary em{width:100%;margin-left:0}.search-row{grid-template-columns:1fr 1fr}.search-row input,.search-row span{grid-column:1/-1}}@media print{body{background:#fff}.page{padding:12px}.agent-section{border:0;padding:0}.search-row{display:none}.transcript{max-height:none;background:#fff;color:#17202a;border-color:#d8dee6}}</style></head><body><div class="page"><div class="hero"><h1>CompassAi Missed Opportunities Report</h1><p>Generated ${escapeHtml(new Date().toLocaleString())}. Transcript-supported missed opportunities and effective objection handling for non-booked calls.</p></div><div class="summary"><div class="card"><span>Analyzed calls</span><strong>${analyzed.length}</strong></div><div class="card"><span>Open findings</span><strong>${total}</strong></div><div class="card"><span>Handled well</span><strong>${handledTotal}</strong></div><div class="card"><span>High severity</span><strong>${high}</strong></div><div class="card"><span>Per non-booked call</span><strong>${aggregate.opportunitiesPerNonBookedCall.toFixed(1)}</strong></div></div><h2>Most common situations</h2><div class="table-wrap"><table><thead><tr><th>Opportunity type</th><th>Count</th></tr></thead><tbody>${commonTypes || '<tr><td colspan="2">No supported missed opportunities.</td></tr>'}</tbody></table></div><h2>Call reviews by agent</h2>${agentSections || "<p>No missed-opportunity analyses are available.</p>"}</div><script>(function(){function esc(s){return s.replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}var state={};document.querySelectorAll('.transcript').forEach(function(t){state[t.id]={raw:t.textContent||'',active:0,matches:[]}});function paint(id,q){var t=document.getElementById(id),s=state[id],count=document.querySelector('[data-count="'+id+'"]');if(!t||!s)return;if(!q){s.matches=[];t.textContent=s.raw;if(count)count.textContent='0 matches';return}var rx=new RegExp(q.replace(/[-\/\\^$*+?.()|[\]{}]/g,'\\$&'),'gi'),i=0;s.matches=[];t.innerHTML=esc(s.raw).replace(rx,function(m){var cls=i===s.active?' active':'';s.matches.push(i++);return '<mark class="'+cls.trim()+'">'+esc(m)+'</mark>'});if(count)count.textContent=s.matches.length?((s.active+1)+'/'+s.matches.length+' matches'):'0 matches'}document.querySelectorAll('.search').forEach(function(input){input.addEventListener('input',function(){var id=input.dataset.target;state[id].active=0;paint(id,input.value)})});document.querySelectorAll('[data-prev],[data-next]').forEach(function(btn){btn.addEventListener('click',function(){var id=btn.getAttribute('data-prev')||btn.getAttribute('data-next'),input=document.querySelector('[data-target="'+id+'"]'),s=state[id];if(!input||!s||!s.matches.length)return;s.active=(s.active+(btn.hasAttribute('data-prev')?-1:1)+s.matches.length)%s.matches.length;paint(id,input.value)})})})();</script></body></html>`;
 }
 
+function TrialGate() {
+  return (
+    <main className="trial-gate">
+      <div className="trial-gate-card">
+        <span className="marketing-eyebrow"><Clock3 size={16} /> CompassAi free trial</span>
+        <h1>Your trial has ended.</h1>
+        <p>Start a new 12-hour workspace trial to keep turning customer conversations into clear coaching actions.</p>
+        <a className="primary marketing-button" href="/">Start a new free trial <ArrowRightLeft size={17} /></a>
+      </div>
+    </main>
+  );
+}
+
 export function CompassAiShell({ userEmail }: { userEmail: string }) {
   const [view, setView] = useState<AppView>("jobs");
   const [jobs, setJobs] = useState<Job[]>([]);
@@ -1368,7 +1381,7 @@ export function CompassAiShell({ userEmail }: { userEmail: string }) {
   const [availableQaModels, setAvailableQaModels] = useState<string[]>([]);
   const [modelAvailabilityStatus, setModelAvailabilityStatus] = useState("Run the connection test to verify model access.");
   const [theme, setTheme] = useState<"light" | "dark">("light");
-  const [analysisMode, setAnalysisMode] = useState<AnalysisMode>("qa");
+  const [analysisMode, setAnalysisMode] = useState<AnalysisMode>("missed_opportunities");
   const [modeTransition, setModeTransition] = useState<AnalysisMode | null>(null);
   const [editingScorecardId, setEditingScorecardId] = useState("");
   const [hydrated, setHydrated] = useState(false);
@@ -1381,6 +1394,8 @@ export function CompassAiShell({ userEmail }: { userEmail: string }) {
   const [durationChecking, setDurationChecking] = useState(false);
   const [learningState, setLearningState] = useState<LearningStoreState>(emptyLearningState());
   const [learningEditDraft, setLearningEditDraft] = useState<LearningCorrectionDraft | null>(null);
+  const [trialActive, setTrialActive] = useState(false);
+  const [trialExpiresAt, setTrialExpiresAt] = useState("");
   const scorecardEditorRef = useRef<HTMLDivElement | null>(null);
   const scorecardNameInputRef = useRef<HTMLInputElement | null>(null);
   const reviewHeadingRef = useRef<HTMLHeadingElement | null>(null);
@@ -1470,7 +1485,19 @@ export function CompassAiShell({ userEmail }: { userEmail: string }) {
     setTranscriptionModel(validTranscriptionModel(window.localStorage.getItem(TRANSCRIPTION_MODEL_STORAGE) || DEFAULT_TRANSCRIPTION_MODEL));
     setQaModel(validQaModel(window.localStorage.getItem(QA_MODEL_STORAGE) || DEFAULT_QA_MODEL));
     setTheme(window.localStorage.getItem(THEME_STORAGE) === "dark" ? "dark" : "light");
-    setAnalysisMode(normalizeAnalysisMode(window.localStorage.getItem(ANALYSIS_MODE_STORAGE)));
+    // The SaaS workspace is focused on conversation insights; legacy QA mode remains
+    // available to stored reports but is no longer exposed as a product surface.
+    setAnalysisMode("missed_opportunities");
+    try {
+      const trial = JSON.parse(window.localStorage.getItem(TRIAL_STORAGE) || "null") as { expiresAt?: string } | null;
+      const expiresAt = trial?.expiresAt || "";
+      const active = Boolean(expiresAt && new Date(expiresAt).getTime() > Date.now());
+      setTrialActive(active);
+      setTrialExpiresAt(expiresAt);
+    } catch {
+      setTrialActive(false);
+      setTrialExpiresAt("");
+    }
     try {
       setLearningState(await loadLearningState());
     } catch (caught) {
@@ -1602,9 +1629,9 @@ export function CompassAiShell({ userEmail }: { userEmail: string }) {
     const applyUrl = (replaceStale = false) => {
       const params = new URLSearchParams(window.location.search);
       const requestedView = params.get("view") as AppView | null;
-      const validViews: AppView[] = ["jobs", "review", "scorecards", "mirrorcxt", "settings"];
+      const validViews: AppView[] = ["jobs", "review", "mirrorcxt", "settings"];
       const requestedNextView = requestedView && validViews.includes(requestedView) ? requestedView : "jobs";
-      const nextView = analysisMode === "missed_opportunities" && requestedNextView === "scorecards" ? "jobs" : requestedNextView;
+      const nextView = requestedNextView;
       if (nextView === "review") {
         const requestedResult = params.get("result") || "";
         const match = results.find(({ result }) => result.result_id === requestedResult);
@@ -2273,9 +2300,8 @@ export function CompassAiShell({ userEmail }: { userEmail: string }) {
     window.localStorage.setItem(ANALYSIS_MODE_STORAGE, nextMode);
     setReportHtml("");
     setError("");
-    if (nextMode === "missed_opportunities" && view === "scorecards") navigateToView("jobs");
     setStatus(nextMode === "qa"
-      ? "QA Mode active. Booked calls use client-specific scorecards."
+      ? "Call QA mode active. Booked calls use client-specific rules."
       : "Missed Opportunities Mode active. Non-booked calls use universal opportunity analysis.");
     modeTransitionTimerRef.current = window.setTimeout(() => {
       setModeTransition(null);
@@ -2364,10 +2390,13 @@ export function CompassAiShell({ userEmail }: { userEmail: string }) {
     navigateToView("jobs", "replace");
   }
 
+  if (hydrated && !trialActive) {
+    return <TrialGate />;
+  }
+
   const navItems: { id: AppView; label: string; icon: typeof AudioLines }[] = [
     { id: "jobs", label: "Jobs", icon: AudioLines },
     { id: "review", label: "Review", icon: ClipboardCheck },
-    ...(analysisMode === "qa" ? [{ id: "scorecards" as AppView, label: "Scorecards", icon: Library }] : []),
     { id: "mirrorcxt", label: "MirrorCXT", icon: Users },
     { id: "settings", label: "Settings", icon: Settings },
   ];
@@ -2378,7 +2407,7 @@ export function CompassAiShell({ userEmail }: { userEmail: string }) {
     review: analysisMode === "qa"
       ? { title: "QA review", description: "Verify evidence, adjust qualifier decisions, and finalize each call." }
       : { title: "Missed opportunity review", description: "Review supported findings, dismiss false positives, and record coaching follow-up." },
-    scorecards: { title: "Scorecard library", description: "Manage client detection and build plain-language grading rubrics." },
+    scorecards: { title: "Rules library", description: "Manage client detection and grading rules." },
     mirrorcxt: { title: "MirrorCXT matching", description: "Import saved leads to add customer context and Clover links to matching calls." },
     settings: { title: "Workspace settings", description: "Manage appearance, cloud AI access, models, and browser-stored data." },
   };
@@ -2388,7 +2417,7 @@ export function CompassAiShell({ userEmail }: { userEmail: string }) {
       {modeTransition && (
         <div className="mode-transition-toast" role="status" aria-live="polite">
           <span className="mode-transition-icon">{modeTransition === "qa" ? <ClipboardCheck size={20} /> : <Target size={20} />}</span>
-          <span><small>Workspace changed</small><strong>{modeTransition === "qa" ? "Scorecard QA" : "Missed Opportunities"}</strong></span>
+          <span><small>Workspace changed</small><strong>{modeTransition === "qa" ? "Call QA" : "Missed Opportunities"}</strong></span>
         </div>
       )}
       {sidebarOpen && <button className="sidebar-scrim" aria-label="Close navigation" onClick={() => setSidebarOpen(false)} />}
@@ -2417,11 +2446,11 @@ export function CompassAiShell({ userEmail }: { userEmail: string }) {
           {cloudCheckedAt && <p>Last checked {cloudCheckedAt}</p>}
           <button onClick={testOpenAiConnection} disabled={busy || !cleanApiKey(openaiApiKey)}><RefreshCw size={15} /> Test connection</button>
         </section>
-        {analysisMode === "qa" && <section className="side-card status-card">
-          <div className="side-card-title"><ShieldCheck size={16} /><span>Scorecards</span></div>
-          <strong>{scorecards?.scorecards.length ?? 0} loaded</strong>
-          <p>{scorecards?.required_clients_available ? "Required client library ready." : "Required client check pending."}</p>
-        </section>}
+        <section className="side-card trial-status-card">
+          <div className="side-card-title"><Clock3 size={16} /><span>Free trial</span></div>
+          <strong>Active for 12 hours</strong>
+          <p>{trialExpiresAt ? `Ends ${new Date(trialExpiresAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}` : "Your workspace is ready."}</p>
+        </section>
         <section className="side-card hours-saved-card" title="One hour is credited for each hour of completed call audio processed by CompassAi.">
           <div className="side-card-title"><Clock3 size={16} /><span>Time saved</span></div>
           <strong>Hours saved, using CompassAi: {(hoursSavedSeconds / 3600).toFixed(1)}</strong>
@@ -2443,17 +2472,14 @@ export function CompassAiShell({ userEmail }: { userEmail: string }) {
             <p>{viewMeta[view].description}</p>
           </div>
           <div className="topbar-controls">
-            <div className="mode-switch" role="group" aria-label="Analysis mode">
-              <button data-testid="mode-qa" className={analysisMode === "qa" ? "active" : ""} onClick={() => changeAnalysisMode("qa")} disabled={busy} aria-pressed={analysisMode === "qa"}><ClipboardCheck size={16} /><span><strong>QA</strong><small>Scorecards</small></span></button>
-              <button data-testid="mode-opportunities" className={analysisMode === "missed_opportunities" ? "active" : ""} onClick={() => changeAnalysisMode("missed_opportunities")} disabled={busy} aria-pressed={analysisMode === "missed_opportunities"}><Target size={16} /><span><strong>Opportunities</strong><small>Sales coaching</small></span></button>
-            </div>
+            <span className="trial-chip"><Clock3 size={15} /> 12-hour trial</span>
             <button className="topbar-action" onClick={refresh} disabled={busy}><RefreshCw size={16} /> Refresh</button>
           </div>
         </header>
         <div className="mode-context" role="note">
-          <span className="mode-context-icon">{analysisMode === "qa" ? <ShieldCheck size={18} /> : <Target size={18} />}</span>
-          <div><strong>{analysisMode === "qa" ? "Scorecard QA mode" : "Missed Opportunities mode"}</strong><span>{analysisMode === "qa" ? "Client-specific compliance grading and evidence review" : "Non-booked call recovery and coaching analysis"}</span></div>
-          <span className="mode-context-state"><i /> {analysisMode === "qa" ? "QA active" : "Coaching active"}</span>
+          <span className="mode-context-icon"><Target size={18} /></span>
+          <div><strong>Conversation insights mode</strong><span>Transcript-supported coaching for every customer conversation</span></div>
+          <span className="mode-context-state"><i /> Insights active</span>
         </div>
         {status && <div className="notice status-notice" role="status"><CheckCircle2 size={17} /><span>{status}</span></div>}
         {error && <div className="notice error">{error}</div>}
@@ -2462,7 +2488,7 @@ export function CompassAiShell({ userEmail }: { userEmail: string }) {
             <section className="panel upload-panel">
               <div className="section-heading">
                 <div className="section-icon"><Upload size={20} /></div>
-                <div><h3>Add recordings</h3><p>{analysisMode === "qa" ? "Each call is detected and graded independently with its matching scorecard." : "Each non-booked call is checked independently for genuine, recoverable sales opportunities."}</p></div>
+                <div><h3>Add recordings</h3><p>Upload calls to surface genuine, recoverable sales opportunities and coaching moments.</p></div>
               </div>
               <div className="drop">
                 <input aria-label="Choose call recordings" type="file" multiple accept="audio/*,video/*" onChange={(event) => setFiles(event.target.files)} />

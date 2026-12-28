@@ -3,8 +3,8 @@ import { SiteFooter } from "@/components/site-footer";
 import "./styles.css";
 
 export const metadata: Metadata = {
-  title: "CompassAi",
-  description: "Secure online CompassQA call transcription and QA review."
+  title: "CompassAi | Conversation intelligence for growing teams",
+  description: "Transcribe sales calls, surface missed opportunities, and coach your team with CompassAi."
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
