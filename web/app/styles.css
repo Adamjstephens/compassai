@@ -1107,6 +1107,7 @@ main { padding: 24px clamp(18px, 2.4vw, 38px) 48px; max-width: 1900px; width: 10
 .preview-row small { color: #8190a2; font-size: .67rem; }
 .preview-pill { margin-left: auto; padding: 4px 7px; border-radius: 999px; color: #047857; background: #ecfdf5; font-size: .63rem; font-weight: 850; white-space: nowrap; }
 .preview-pill.amber { color: #a16207; background: #fef3c7; }
+.preview-footnote { margin: 9px 2px 1px; color: #8190a2; font-size: .64rem; line-height: 1.45; }
 .marketing-section { padding: 84px 0; }
 .feature-section { border-top: 1px solid #e5edf5; }
 .section-intro { max-width: 700px; margin: 0 auto 33px; text-align: center; }

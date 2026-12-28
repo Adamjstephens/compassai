@@ -53,10 +53,11 @@ export function LandingPage() {
           </div>
           <div className="hero-product-card" aria-label="CompassAi product preview">
             <div className="preview-top"><span className="preview-dot" /> <span>Live call workspace</span><span className="preview-live">Ready</span></div>
-            <div className="preview-score"><div><span>Hours processed</span><strong>48.6h</strong></div><div><span>Calls analyzed</span><strong>184</strong></div><div><span>Manager time saved</span><strong>18.4h</strong></div></div>
+            <div className="preview-score"><div><span>Audio processed</span><strong>48.6h</strong></div><div><span>Calls analyzed</span><strong>365</strong></div><div><span>Manager hours saved</span><strong>≈38h</strong></div></div>
             <div className="preview-chart"><span className="chart-label">Opportunity signals</span><div className="chart-bars"><i style={{ height: "38%" }} /><i style={{ height: "62%" }} /><i style={{ height: "48%" }} /><i style={{ height: "82%" }} /><i style={{ height: "70%" }} /><i style={{ height: "94%" }} /><i style={{ height: "76%" }} /></div></div>
             <div className="preview-row"><span className="preview-icon"><FileAudio size={16} /></span><div><strong>Call_0428.mp3</strong><small>Transcript ready · 18:42</small></div><span className="preview-pill">Reviewed</span></div>
             <div className="preview-row"><span className="preview-icon purple"><BarChart3 size={16} /></span><div><strong>Next best action found</strong><small>Customer asked about timing</small></div><span className="preview-pill amber">Coach</span></div>
+            <div className="preview-footnote">Illustrative workload: 8-minute average calls, with full-call listening replaced by focused transcript and scorecard validation.</div>
           </div>
         </section>
 
