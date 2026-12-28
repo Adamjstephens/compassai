@@ -17,8 +17,8 @@ export default function FairUsePolicyPage() {
         </header>
 
         <div className="legal-callout warning">
-          <strong>Authorized users only</strong>
-          <p>Only users expressly approved by the application owner or an authorized organization administrator may access or use CompassAi. A working account or approved email domain does not grant permission when authorization has been revoked or was never provided.</p>
+          <strong>Use only with permission</strong>
+          <p>Use CompassAi only when you have permission to process the recordings, customer information, scorecards, and API key involved. The web shell does not provide identity verification or organization membership checks.</p>
         </div>
 
         <section><h2>1. Permitted use</h2><p>Authorized users receive a limited, revocable, non-exclusive, non-transferable right to use CompassAi for approved internal call transcription, quality assurance, coaching, scorecard administration, lead matching, and reporting. Use must comply with applicable law, organizational policies, customer commitments, recording-consent requirements, and the OpenAI, Microsoft, and Vercel terms applicable to the connected services.</p></section>
@@ -26,7 +26,7 @@ export default function FairUsePolicyPage() {
         <section><h2>2. Prohibited access and sharing</h2><ul>
           <li>Accessing CompassAi without authorization or after authorization has ended.</li>
           <li>Sharing accounts, sessions, credentials, API keys, access links, or restricted content with unauthorized persons.</li>
-          <li>Bypassing or attempting to bypass Microsoft authentication, domain restrictions, rate limits, access controls, security measures, or provider protections.</li>
+          <li>Bypassing or attempting to bypass rate limits, access controls, security measures, or provider protections.</li>
           <li>Using another person&apos;s identity, credentials, recordings, customer information, or OpenAI account without permission.</li>
         </ul></section>
 

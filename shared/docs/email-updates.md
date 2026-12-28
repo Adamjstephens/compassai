@@ -10,7 +10,7 @@ Subjects:
 Do not include:
 
 - API keys
-- SSO secrets
+- authentication secrets
 - password hashes
 - customer transcripts
 - uploaded audio names unless explicitly non-sensitive
@@ -19,7 +19,7 @@ Milestones:
 
 - Repo audit and scorecard verification complete
 - CompassAi web/API scaffold complete
-- Microsoft SSO/domain allowlist implemented
+- open Vercel web shell implemented; browser-local workspace and user-supplied OpenAI keys retained
 - OpenAI transcription/QA backend implemented
 - QA review, scorecards, MirrorCXT, and exports implemented
 - Desktop download/R2 removed from first live launch scope

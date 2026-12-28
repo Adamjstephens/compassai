@@ -9,11 +9,6 @@ from pathlib import Path
 
 
 WEB_REQUIRED = [
-    "AUTH_SECRET",
-    "AUTH_MICROSOFT_ENTRA_ID_ID",
-    "AUTH_MICROSOFT_ENTRA_ID_SECRET",
-    "AUTH_MICROSOFT_ENTRA_ID_ISSUER",
-    "ALLOWED_EMAIL_DOMAINS",
 ]
 
 API_REQUIRED = [
@@ -62,11 +57,6 @@ def validate(target: str, values: dict[str, str]) -> list[str]:
             errors.append(f"{key} is missing.")
         elif is_placeholder(value):
             errors.append(f"{key} still looks like a placeholder.")
-
-    if target == "web":
-        issuer = values.get("AUTH_MICROSOFT_ENTRA_ID_ISSUER", "")
-        if issuer and not re.match(r"^https://login\.microsoftonline\.com/.+/v2\.0/?$", issuer):
-            errors.append("AUTH_MICROSOFT_ENTRA_ID_ISSUER should look like https://login.microsoftonline.com/<tenant-id>/v2.0")
 
     if target == "api":
         database_url = values.get("DATABASE_URL", "")
